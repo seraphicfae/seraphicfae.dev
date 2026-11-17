@@ -9,13 +9,11 @@ const { date } = Astro.props;
 <div class="flex items-center gap-1.5">
 	<Icon name="lucide:calendar" class="text-muted size-3.5 shrink-0" />
 	<time class="text-muted text-sm" datetime={date.toISOString()}>
-		{
-			date.toLocaleDateString("en-us", {
-				year: "numeric",
-				month: "short",
-				day: "numeric",
-				timeZone: "UTC",
-			})
-		}
+		{date.toLocaleDateString("en-us", {
+			year: "numeric",
+			month: "short",
+			day: "numeric",
+			timeZone: "UTC",
+		})}
 	</time>
 </div>

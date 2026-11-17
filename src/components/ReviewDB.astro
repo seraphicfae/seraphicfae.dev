@@ -40,78 +40,76 @@ const totalPageCount = Math.ceil(reviews.length / reviewsPerPage);
 		<Icon name="simple-icons:discord" class="size-4 shrink-0" />
 		<h2 class="font-black tracking-widest uppercase">reviewdb</h2>
 	</div>
-	{
-		reviews.length === 0 ? (
-			<p class="text-muted text-sm">Nothing to see here</p>
-		) : (
-			<div class="flex flex-col gap-3">
-				{Array.from({ length: totalPageCount }).map((_, pageIndex) => (
-					<div
-						class={`review-page flex flex-col gap-3 ${pageIndex === 0 ? "" : "hidden"}`}
-						data-page-index={pageIndex}
-					>
-						{reviews
-							.slice(
-								pageIndex * reviewsPerPage,
-								pageIndex * reviewsPerPage + reviewsPerPage,
-							)
-							.map((review) => (
-								<div class="flex items-start gap-3">
-									<img
-										src={review.sender.profilePhoto}
-										alt={review.sender.username}
-										width={40}
-										height={40}
-										loading="eager"
-										decoding="async"
-										class="h-12 w-12 shrink-0 rounded-lg object-cover"
-									/>
-									<div class="min-w-0 flex-1">
-										<div class="flex items-baseline gap-2">
-											<h class="text-secondary text-xs font-medium">
-												{review.sender.username}
-											</h>
-											<span class="text-muted text-xs">
-												{new Date(review.timestamp * 1000).toLocaleDateString()}
-											</span>
-										</div>
-										<p class="text-sm wrap-break-word">{review.comment}</p>
+	{reviews.length === 0 ? (
+		<p class="text-muted text-sm">Nothing to see here</p>
+	) : (
+		<div class="flex flex-col gap-3">
+			{Array.from({ length: totalPageCount }).map((_, pageIndex) => (
+				<div
+					class={`review-page flex flex-col gap-3 ${pageIndex === 0 ? "" : "hidden"}`}
+					data-page-index={pageIndex}
+				>
+					{reviews
+						.slice(
+							pageIndex * reviewsPerPage,
+							pageIndex * reviewsPerPage + reviewsPerPage,
+						)
+						.map((review) => (
+							<div class="flex items-start gap-3">
+								<img
+									src={review.sender.profilePhoto}
+									alt={review.sender.username}
+									width={40}
+									height={40}
+									loading="eager"
+									decoding="async"
+									class="h-12 w-12 shrink-0 rounded-lg object-cover"
+								/>
+								<div class="min-w-0 flex-1">
+									<div class="flex items-baseline gap-2">
+										<h class="text-secondary text-xs font-medium">
+											{review.sender.username}
+										</h>
+										<span class="text-muted text-xs">
+											{new Date(review.timestamp * 1000).toLocaleDateString()}
+										</span>
 									</div>
-									{review.score != null && (
-										<div class="text-subtle flex w-6 shrink-0 flex-col items-center gap-0.5 pt-0.5">
-											<Icon name="lucide:chevron-up" class="size-3.5" />
-											<span class="text-xs font-medium">{review.score}</span>
-											<Icon name="lucide:chevron-down" class="size-3.5" />
-										</div>
-									)}
+									<p class="text-sm wrap-break-word">{review.comment}</p>
 								</div>
-							))}
-					</div>
-				))}
-				<div class="flex items-center justify-between pt-1">
-					<button
-						id="previous-button"
-						type="button"
-						disabled
-						class="text-muted hover:text-foreground-hover cursor-pointer text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
-					>
-						Previous
-					</button>
-					<span id="page-indicator" class="text-muted text-xs">
-						Page 1 of {totalPageCount}
-					</span>
-					<button
-						id="next-button"
-						type="button"
-						disabled={totalPageCount <= 1}
-						class="text-muted hover:text-foreground-hover cursor-pointer text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
-					>
-						Next
-					</button>
+								{review.score != null && (
+									<div class="text-subtle flex w-6 shrink-0 flex-col items-center gap-0.5 pt-0.5">
+										<Icon name="lucide:chevron-up" class="size-3.5" />
+										<span class="text-xs font-medium">{review.score}</span>
+										<Icon name="lucide:chevron-down" class="size-3.5" />
+									</div>
+								)}
+							</div>
+						))}
 				</div>
+			))}
+			<div class="flex items-center justify-between pt-1">
+				<button
+					id="previous-button"
+					type="button"
+					disabled
+					class="text-muted hover:text-foreground-hover cursor-pointer text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
+				>
+					Previous
+				</button>
+				<span id="page-indicator" class="text-muted text-xs">
+					Page 1 of {totalPageCount}
+				</span>
+				<button
+					id="next-button"
+					type="button"
+					disabled={totalPageCount <= 1}
+					class="text-muted hover:text-foreground-hover cursor-pointer text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
+				>
+					Next
+				</button>
 			</div>
-		)
-	}
+		</div>
+	)}
 </section>
 
 <script>

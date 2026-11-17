@@ -25,11 +25,9 @@ try {
 		class="flex flex-col"
 		data-initial={JSON.stringify(tracks)}
 	>
-		{
-			tracks.length === 0 && (
-				<li class="text-muted py-2.5 text-sm">Nothing to see here</li>
-			)
-		}
+		{tracks.length === 0 && (
+			<li class="text-muted py-2.5 text-sm">Nothing to see here</li>
+		)}
 	</ul>
 	<a
 		href={`https://last.fm/user/${LASTFM_USERNAME}`}

@@ -9,24 +9,22 @@ import { Icon } from "astro-icon/components";
 		<h2 class="font-black tracking-widest uppercase">stack & tools</h2>
 	</div>
 	<div class="flex flex-wrap gap-2">
-		{
-			stack.map((item) => (
-				<a
-					href={item.url}
-					target="_blank"
-					rel="noopener noreferrer"
-					style={`--brand: ${item.color}`}
-					class="group border-border flex items-center gap-2 rounded-lg border px-3 py-1.5 transition-all duration-200 hover:border-transparent hover:bg-(--brand)"
-				>
-					<Icon
-						name={item.icon}
-						class="text-muted size-4 transition-colors duration-200 group-hover:text-white"
-					/>
-					<span class="transition-colors duration-200 group-hover:text-white">
-						{item.name}
-					</span>
-				</a>
-			))
-		}
+		{stack.map((item) => (
+			<a
+				href={item.url}
+				target="_blank"
+				rel="noopener noreferrer"
+				style={`--brand: ${item.color}`}
+				class="group border-border flex items-center gap-2 rounded-lg border px-3 py-1.5 transition-all duration-200 hover:border-transparent hover:bg-(--brand)"
+			>
+				<Icon
+					name={item.icon}
+					class="text-muted size-4 transition-colors duration-200 group-hover:text-white"
+				/>
+				<span class="transition-colors duration-200 group-hover:text-white">
+					{item.name}
+				</span>
+			</a>
+		))}
 	</div>
 </section>

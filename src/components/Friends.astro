@@ -10,30 +10,28 @@ import { Image } from "astro:assets";
 		<h2 class="font-black tracking-widest uppercase">friends</h2>
 	</div>
 	<div class="flex flex-wrap gap-3">
-		{
-			friends.map((friend) => (
-				<a
-					href={friend.source}
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label={friend.name}
-					class="group relative"
-				>
-					<Image
-						src={friend.avatar}
-						alt={friend.name}
-						width={180}
-						height={180}
-						loading="eager"
-						decoding="async"
-						class="h-12 w-12 rounded-lg object-cover ring-2 ring-transparent transition-all group-hover:ring-(--color)"
-						style={{ "--color": friend.color }}
-					/>
-					<span class="bg-surface pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded px-2 py-1 text-xs font-bold whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100">
-						{friend.name}
-					</span>
-				</a>
-			))
-		}
+		{friends.map((friend) => (
+			<a
+				href={friend.source}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label={friend.name}
+				class="group relative"
+			>
+				<Image
+					src={friend.avatar}
+					alt={friend.name}
+					width={180}
+					height={180}
+					loading="eager"
+					decoding="async"
+					class="h-12 w-12 rounded-lg object-cover ring-2 ring-transparent transition-all group-hover:ring-(--color)"
+					style={{ "--color": friend.color }}
+				/>
+				<span class="bg-surface pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded px-2 py-1 text-xs font-bold whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100">
+					{friend.name}
+				</span>
+			</a>
+		))}
 	</div>
 </section>

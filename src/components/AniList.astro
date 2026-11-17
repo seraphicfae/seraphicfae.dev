@@ -51,32 +51,30 @@ const daysWatched = stats ? (stats.minutesWatched / 60 / 24).toFixed(1) : "0";
 		<h2 class="font-black tracking-widest uppercase">anilist</h2>
 	</div>
 
-	{
-		!stats ? (
-			<p class="text-muted text-sm">Nothing to see here</p>
-		) : (
-			<div class="grid grid-cols-3 gap-3">
-				<div class="border-border bg-surface flex flex-col items-center gap-1 rounded-lg border px-3 py-4">
-					<span class="text-accent-secondary text-xl font-black">
-						{stats.count}
-					</span>
-					<span class="text-muted text-center text-xs">Total Anime</span>
-				</div>
-				<div class="border-border bg-surface flex flex-col items-center gap-1 rounded-lg border px-3 py-4">
-					<span class="text-accent-secondary text-xl font-black">
-						{daysWatched}
-					</span>
-					<span class="text-muted text-center text-xs">Days Watched</span>
-				</div>
-				<div class="border-border bg-surface flex flex-col items-center gap-1 rounded-lg border px-3 py-4">
-					<span class="text-accent-secondary text-xl font-black">
-						{stats.episodesWatched}
-					</span>
-					<span class="text-muted text-center text-xs">Episodes</span>
-				</div>
+	{!stats ? (
+		<p class="text-muted text-sm">Nothing to see here</p>
+	) : (
+		<div class="grid grid-cols-3 gap-3">
+			<div class="border-border bg-surface flex flex-col items-center gap-1 rounded-lg border px-3 py-4">
+				<span class="text-accent-secondary text-xl font-black">
+					{stats.count}
+				</span>
+				<span class="text-muted text-center text-xs">Total Anime</span>
 			</div>
-		)
-	}
+			<div class="border-border bg-surface flex flex-col items-center gap-1 rounded-lg border px-3 py-4">
+				<span class="text-accent-secondary text-xl font-black">
+					{daysWatched}
+				</span>
+				<span class="text-muted text-center text-xs">Days Watched</span>
+			</div>
+			<div class="border-border bg-surface flex flex-col items-center gap-1 rounded-lg border px-3 py-4">
+				<span class="text-accent-secondary text-xl font-black">
+					{stats.episodesWatched}
+				</span>
+				<span class="text-muted text-center text-xs">Episodes</span>
+			</div>
+		</div>
+	)}
 
 	<a
 		href={`https://anilist.co/user/${ANILIST_USERNAME}`}
@@ -84,19 +82,17 @@ const daysWatched = stats ? (stats.minutesWatched / 60 / 24).toFixed(1) : "0";
 		rel="noopener noreferrer"
 		class="group flex items-center justify-center gap-2 text-xs font-bold tracking-widest uppercase opacity-60 transition-opacity hover:opacity-100"
 	>
-		{
-			avatar && (
-				<Image
-					src={avatar.medium}
-					alt={ANILIST_USERNAME}
-					width={20}
-					height={20}
-					loading="lazy"
-					decoding="async"
-					class="size-5 shrink-0 rounded-full object-cover"
-				/>
-			)
-		}
+		{avatar && (
+			<Image
+				src={avatar.medium}
+				alt={ANILIST_USERNAME}
+				width={20}
+				height={20}
+				loading="lazy"
+				decoding="async"
+				class="size-5 shrink-0 rounded-full object-cover"
+			/>
+		)}
 		view on anilist
 		<Icon
 			name="lucide:arrow-up-right"

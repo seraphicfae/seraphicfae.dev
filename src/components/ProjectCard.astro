@@ -11,36 +11,30 @@ const { project } = Astro.props;
 const { title, description, date, heroImage, heroImageCredit } = project.data;
 ---
 
-<div
-	class="group border-border bg-surface hover:border-border-hover block overflow-hidden rounded-xl border transition-colors"
->
+<div class="group border-border bg-surface hover:border-border-hover block overflow-hidden rounded-xl border transition-colors">
 	<a href={`/projects/${project.id}`}>
-		{
-			heroImage && (
-				<div class="relative">
-					<Image
-						src={heroImage}
-						alt={title}
-						loading="eager"
-						width={600}
-						class="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-					/>
-					{heroImageCredit && (
-						<span class="absolute right-2 bottom-1.5 rounded-xl p-0.5 text-xs text-white backdrop-brightness-50">
-							© {heroImageCredit}
-						</span>
-					)}
-				</div>
-			)
-		}
+		{heroImage && (
+			<div class="relative">
+				<Image
+					src={heroImage}
+					alt={title}
+					loading="eager"
+					width={600}
+					class="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+				/>
+				{heroImageCredit && (
+					<span class="absolute right-2 bottom-1.5 rounded-xl p-0.5 text-xs text-white backdrop-brightness-50">
+						© {heroImageCredit}
+					</span>
+				)}
+			</div>
+		)}
 		<div class="p-5">
 			<div class="mb-2 flex items-center justify-between">
 				<h2 class="text-lg font-medium">{title}</h2>
 				<FormattedDate date={date} />
 			</div>
-			<p class="mb-4 text-sm">
-				{description}
-			</p>
+			<p class="mb-4 text-sm">{description}</p>
 		</div>
 	</a>
 </div>
